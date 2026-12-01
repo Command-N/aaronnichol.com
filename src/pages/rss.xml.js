@@ -1,6 +1,5 @@
 import { getCollection, render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { newestFirst } from '../lib/order.js';
 
 export async function GET(context) {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -32,7 +31,7 @@ export async function GET(context) {
   const allEntries = [
     ...posts.map(p => ({ ...p, type: 'post' })),
     ...links.map(l => ({ ...l, type: 'link' })),
-  ].sort(newestFirst);
+  ].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   const updated = allEntries.length > 0
     ? allEntries[0].data.date.toISOString()
