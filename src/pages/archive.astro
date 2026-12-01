@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { newestFirst } from '../lib/order.js';
 
 const allPosts = await getCollection('posts', ({ data }) => !data.draft);
 const allLinks = await getCollection('links', ({ data }) => !data.draft);
@@ -8,7 +9,7 @@ const allLinks = await getCollection('links', ({ data }) => !data.draft);
 const allEntries = [
   ...allPosts.map((p) => ({ ...p, type: 'post' as const })),
   ...allLinks.map((l) => ({ ...l, type: 'link' as const })),
-].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+].sort(newestFirst);
 
 // Group by year then month
 const grouped = new Map<number, Map<number, typeof allEntries>>();

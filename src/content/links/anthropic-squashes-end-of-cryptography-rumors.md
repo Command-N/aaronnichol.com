@@ -1,6 +1,7 @@
 ---
 title: "Anthropic Squashes End-Of-Cryptography Rumors"
 date: 2026-12-01
+published: 2026-12-01T11:49:10+11:00
 url: "https://x.com/AnthropicAI/status/2127538548119339339"
 ---
 

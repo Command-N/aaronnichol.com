@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { newestFirst } from '../lib/order.js';
 import { Marked, Renderer } from 'marked';
 
 // Excerpts use Marked rather than Astro's rehype table wrapper.
@@ -31,7 +32,7 @@ const feed: FeedItem[] = [
   ...allPosts.map((p) => ({ ...p, type: 'post' as const, isDraft: false })),
   ...allLinks.map((l) => ({ ...l, type: 'link' as const, isDraft: false })),
   ...allDrafts.map((d) => ({ ...d, type: (d.data.url ? 'link' : 'post') as 'post' | 'link', isDraft: true })),
-].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+].sort(newestFirst);
 
 // Group by calendar day
 const dayMap = new Map<string, FeedItem[]>();
