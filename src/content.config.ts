@@ -11,7 +11,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.date(),
-    // When it went out, written by Writer: orders posts on the same day.
+    // Optional exact publish time: orders posts on the same day.
     published: z.coerce.date().optional(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
@@ -25,7 +25,7 @@ const links = defineCollection({
     title: z.string(),
     url: z.string().url(),
     date: z.date(),
-    // When it went out, written by Writer: orders posts on the same day.
+    // Optional exact publish time: orders posts on the same day.
     published: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
@@ -38,7 +38,7 @@ const drafts = defineCollection({
     title: z.string(),
     url: z.string().url().optional(),
     date: z.date(),
-    // When it went out, written by Writer: orders posts on the same day.
+    // Optional exact publish time: orders posts on the same day.
     published: z.coerce.date().optional(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
