@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkFigure } from './src/plugins/remark-figure.mjs';
+import { remarkChart } from './src/plugins/remark-chart.mjs';
 import { rehypeTableWrap } from './src/plugins/rehype-table-wrap.mjs';
 
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
   compressHTML: true,
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkFigure],
+      remarkPlugins: [remarkFigure, remarkChart],
       rehypePlugins: [rehypeTableWrap],
     }),
     shikiConfig: {
