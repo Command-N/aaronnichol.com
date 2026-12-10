@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { newestFirst } from '../lib/order.js';
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+const allLinks = await getCollection('links', ({ data }) => !data.draft);
+
+const entries = [...allPosts, ...allLinks].sort(newestFirst).map((entry) => {
+  const date = entry.data.date;
+  const slug = entry.id.replace(/\.md$/, '');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  return { slug, title: entry.data.title, url: `/${date.getFullYear()}/${month}/${slug}` };
+});
+
+const recent = entries.slice(0, 5);
+---
+
+<Base title="Page not found" noindex>
+  <article class="not-found">
+    <header class="post-header">
+      <h1>Page not found</h1>
+    </header>
+    <div class="entry-body post-content">
+      <p>There's nothing at this address. The link may be wrong, or the page may have moved.</p>
+      <p class="not-found-match" hidden>
+        Were you looking for <a></a>?
+      </p>
+      <p>
+        Try the <a href="/">home page</a> or the <a href="/archive">archive</a>. Recent posts:
+      </p>
+      <ul>
+        {recent.map((entry) => (
+          <li><a href={entry.url}>{entry.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </article>
+
+  <script is:inline type="application/json" id="post-index" set:html={JSON.stringify(entries)} />
+  <script is:inline>
+    // If the last part of the address matches a post's slug, offer that post.
+    (function () {
+      var parts = location.pathname.replace(/\/+$/, '').split('/');
+      var slug = decodeURIComponent(parts[parts.length - 1] || '').replace(/\.html?$/, '').toLowerCase();
+      if (!slug) return;
+      var entries = JSON.parse(document.getElementById('post-index').textContent);
+      var match = entries.find(function (e) { return e.slug.toLowerCase() === slug; });
+      if (!match || match.url === location.pathname) return;
+      var line = document.querySelector('.not-found-match');
+      var link = line.querySelector('a');
+      link.href = match.url;
+      link.textContent = match.title;
+      line.hidden = false;
+    })();
+  </script>
+</Base>
