@@ -1,5 +1,5 @@
 ---
-title: "I Doubled My Token Burn This Month"
+title: "Max compute"
 date: 2026-12-10
 published: 2026-12-10T23:59:59+11:00
 ---
