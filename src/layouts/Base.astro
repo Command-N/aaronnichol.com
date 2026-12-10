@@ -2,11 +2,12 @@
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 import '../styles/global.css';
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const siteTitle = 'Aaron Nichol';
 const pageTitle = title ? `${title} — ${siteTitle}` : siteTitle;
 const pageDescription = description || 'Writing about agentic AI, enterprise technology, and building things.';
@@ -19,7 +20,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription} />
-  <link rel="canonical" href={canonicalURL} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
   <!-- Open Graph -->
   <meta property="og:site_name" content={siteTitle} />
