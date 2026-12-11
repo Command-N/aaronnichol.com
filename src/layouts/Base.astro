@@ -57,10 +57,8 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : un
   <!-- RSS -->
   <link rel="alternate" type="application/atom+xml" title={siteTitle} href="/rss.xml" />
 
-  <!-- Icons -->
-  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <!-- Favicon - replace with your own -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- Structured data for search engines and AI tools -->
   {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
