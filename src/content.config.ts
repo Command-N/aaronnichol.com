@@ -13,6 +13,8 @@ const posts = defineCollection({
     date: z.date(),
     // Optional exact publish time: orders posts on the same day.
     published: z.coerce.date().optional(),
+    // Optional: when the post was last meaningfully edited. Shown to search engines.
+    updated: z.coerce.date().optional(),
     description: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
@@ -27,6 +29,10 @@ const links = defineCollection({
     date: z.date(),
     // Optional exact publish time: orders posts on the same day.
     published: z.coerce.date().optional(),
+    // Optional: when the post was last meaningfully edited. Shown to search engines.
+    updated: z.coerce.date().optional(),
+    // Optional summary for search results and link previews.
+    description: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

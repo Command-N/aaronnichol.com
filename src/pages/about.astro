@@ -1,8 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { authorJsonLd } from '../lib/seo.js';
+
+// Marks this page as the profile of the person who writes the site.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/about/', Astro.site).toString(),
+  mainEntity: authorJsonLd(Astro.site),
+};
 ---
 
-<Base title="About" description="About this blog and its author.">
+<Base title="About" description="About this blog and its author." jsonLd={jsonLd}>
   <article>
     <header class="post-header">
       <h1>About</h1>

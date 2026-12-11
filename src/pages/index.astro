@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { newestFirst } from '../lib/order.js';
+import { SITE_NAME, SITE_DESCRIPTION, authorJsonLd } from '../lib/seo.js';
 import { Marked, Renderer } from 'marked';
 
 // Excerpts use Marked rather than Astro's rehype table wrapper.
@@ -43,9 +44,20 @@ for (const item of feed) {
   dayMap.get(key)!.push(item);
 }
 const days = [...dayMap.keys()].sort((a, b) => b.localeCompare(a));
+
+// Tells search engines and AI tools what this site is and who writes it.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  url: new URL('/', Astro.site).toString(),
+  inLanguage: 'en-AU',
+  author: authorJsonLd(Astro.site),
+};
 ---
 
-<Base>
+<Base jsonLd={jsonLd}>
   <div class="feed">
     {days.map((day) => {
       const dayDate = dayMap.get(day)![0].data.date;

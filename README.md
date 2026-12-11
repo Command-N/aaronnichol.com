@@ -29,7 +29,8 @@ Create a file in `src/content/posts/`:
 ---
 title: "Your post title"
 date: 2026-03-03
-description: "Optional description for SEO and RSS"
+description: "Optional one-line summary for search results and link previews"
+updated: 2026-03-10  # optional, when you last meaningfully edited the post
 tags: [ai, agents]
 ---
 
@@ -45,6 +46,7 @@ Create a file in `src/content/links/`:
 title: "Title of the thing you're linking to"
 url: "https://example.com/the-article"
 date: 2026-03-03
+description: "Optional one-line summary for search results and link previews"
 tags: [ai, agents]
 ---
 
@@ -53,6 +55,9 @@ homepage links OUT to the source URL. A small ✦ symbol
 provides the permalink to your commentary.
 ```
 
+Without a `description`, search engines and link previews get the first
+paragraph of your own words (quotes are skipped unless the post is only a quote).
+
 ### Drafts
 Add `draft: true` to any post's frontmatter to exclude it from the build.
 
@@ -60,7 +65,7 @@ Add `draft: true` to any post's frontmatter to exclude it from the build.
 
 ### Change your name and description
 Edit these files:
-- `src/layouts/Base.astro` — `siteTitle` and `pageDescription` variables
+- `src/lib/seo.js` — site name, description, and author details used in page metadata
 - `src/pages/rss.xml.js` — `title` and `description` in the rss() call
 - `src/pages/about.astro` — Your bio
 
