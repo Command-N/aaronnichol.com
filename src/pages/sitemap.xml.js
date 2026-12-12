@@ -9,7 +9,7 @@ export async function GET(context) {
   const links = await getCollection('links', ({ data }) => !data.draft);
   const entries = [...posts, ...links].sort(newestFirst);
 
-  const lastmod = (entry) => (entry.data.updated ?? publishedAt(entry)).toISOString();
+  const lastmod = (entry) => publishedAt(entry).toISOString();
   const newest = entries.length > 0 ? entries.map(lastmod).sort().at(-1) : undefined;
 
   const pages = [

@@ -49,7 +49,6 @@ const dateStr = entry.data.date.toLocaleDateString('en-AU', {
   description={entryDescription(entry)}
   type="article"
   publishedTime={publishedAt(entry)}
-  modifiedTime={entry.data.updated}
   jsonLd={entryJsonLd(entry, Astro.site)}
 >
   <article class={type === 'link' ? 'entry-link' : undefined}>

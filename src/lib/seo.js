@@ -88,7 +88,6 @@ export function entryJsonLd(entry, site) {
     publisher: authorJsonLd(site),
     inLanguage: 'en-AU',
   };
-  if (entry.data.updated) data.dateModified = entry.data.updated.toISOString();
   if (entry.data.tags?.length) data.keywords = entry.data.tags.join(', ');
   // Link posts comment on someone else's piece: say which one.
   if (entry.data.url) data.isBasedOn = entry.data.url;

@@ -30,7 +30,6 @@ Create a file in `src/content/posts/`:
 title: "Your post title"
 date: 2026-03-03
 description: "Optional one-line summary for search results and link previews"
-updated: 2026-03-10  # optional, when you last meaningfully edited the post
 tags: [ai, agents]
 ---
 
