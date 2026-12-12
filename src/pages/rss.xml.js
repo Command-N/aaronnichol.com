@@ -1,6 +1,7 @@
 import { getCollection, render } from 'astro:content';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { newestFirst, publishedAt } from '../lib/order.js';
+import { SITE_NAME, SITE_DESCRIPTION, AUTHOR_NAME } from '../site.config.js';
 
 export async function GET(context) {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -75,14 +76,14 @@ export async function GET(context) {
 
   const feed = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Aaron Nichol</title>
-  <subtitle>Writing about agentic AI, enterprise technology, and building things.</subtitle>
+  <title>${escapeXml(SITE_NAME)}</title>
+  <subtitle>${escapeXml(SITE_DESCRIPTION)}</subtitle>
   <link href="${escapeAttr(new URL('rss.xml', context.site).toString())}" rel="self" type="application/atom+xml"/>
   <link href="${escapeAttr(context.site.toString())}" rel="alternate" type="text/html"/>
   <id>${escapeXml(context.site.toString())}</id>
   <updated>${updated}</updated>
   <author>
-    <name>Aaron Nichol</name>
+    <name>${escapeXml(AUTHOR_NAME)}</name>
   </author>
   <language>en-au</language>${items.join('')}
 </feed>`;

@@ -3,15 +3,24 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  // 'article' for posts, 'website' for everything else (Open Graph type).
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  // schema.org structured data for this page, written into a JSON-LD script tag.
+  jsonLd?: object;
 }
 
 import '../styles/global.css';
+import { SITE_NAME, SITE_DESCRIPTION, AUTHOR_NAME } from '../site.config.js';
 
-const { title, description, noindex = false } = Astro.props;
-const siteTitle = 'Aaron Nichol';
+const { title, description, noindex = false, type = 'website', publishedTime, jsonLd } = Astro.props;
+const siteTitle = SITE_NAME;
 const pageTitle = title ? `${title} — ${siteTitle}` : siteTitle;
-const pageDescription = description || 'Writing about agentic AI, enterprise technology, and building things.';
+const pageDescription = description || SITE_DESCRIPTION;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const aboutURL = new URL('/about/', Astro.site);
+// Escape "<" so text inside the data can never close the script tag early.
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -20,6 +29,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{pageTitle}</title>
   <meta name="description" content={pageDescription} />
+  <meta name="author" content={AUTHOR_NAME} />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
   <!-- Open Graph -->
@@ -27,7 +37,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
   <meta property="og:url" content={canonicalURL} />
-  <meta property="og:type" content={title ? 'article' : 'website'} />
+  <meta property="og:type" content={type} />
+  <meta property="og:locale" content="en_AU" />
+  {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+  {type === 'article' && <meta property="article:author" content={aboutURL} />}
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary" />
@@ -44,6 +57,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <!-- Favicon - replace with your own -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Structured data for search engines and AI tools -->
+  {jsonLdText && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
 
 </head>
 <body>
