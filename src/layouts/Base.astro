@@ -11,7 +11,7 @@ interface Props {
 }
 
 import '../styles/global.css';
-import { SITE_NAME, SITE_DESCRIPTION, AUTHOR_NAME } from '../lib/seo.js';
+import { SITE_NAME, SITE_DESCRIPTION, AUTHOR_NAME } from '../site.config.js';
 
 const { title, description, noindex = false, type = 'website', publishedTime, jsonLd } = Astro.props;
 const siteTitle = SITE_NAME;

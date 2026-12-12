@@ -64,8 +64,7 @@ Add `draft: true` to any post's frontmatter to exclude it from the build.
 
 ### Change your name and description
 Edit these files:
-- `src/lib/seo.js` — site name, description, and author details used in page metadata
-- `src/pages/rss.xml.js` — `title` and `description` in the rss() call
+- `src/site.config.js` — site name, description, your name and LinkedIn. The layout, RSS feed, About page and search metadata all read these.
 - `src/pages/about.astro` — Your bio
 
 ### Change fonts

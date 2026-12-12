@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { authorJsonLd } from '../lib/seo.js';
+import { AUTHOR_LINKEDIN } from '../site.config.js';
 
 // Marks this page as the profile of the person who writes the site.
 const jsonLd = {
@@ -23,7 +24,7 @@ const jsonLd = {
       </p>
       <p>
         You can subscribe via <a href="/rss.xml">RSS</a> or find me on
-        <a href="https://www.linkedin.com/in/aaronnichol">LinkedIn</a>.
+        <a href={AUTHOR_LINKEDIN}>LinkedIn</a>.
       </p>
     </div>
   </article>

@@ -1,11 +1,6 @@
 import { Marked } from 'marked';
 import { publishedAt } from './order.js';
-
-// Shared facts about the site and its author, used for search and AI metadata.
-export const SITE_NAME = 'Aaron Nichol';
-export const SITE_DESCRIPTION = 'Writing about agentic AI, enterprise technology, and building things.';
-export const AUTHOR_NAME = 'Aaron Nichol';
-export const AUTHOR_LINKEDIN = 'https://www.linkedin.com/in/aaronnichol';
+import { SITE_DESCRIPTION, AUTHOR_NAME, AUTHOR_LINKEDIN } from '../site.config.js';
 
 // The address a post or link post lives at, with the trailing slash that
 // Cloudflare Pages serves without a redirect: /2026/12/my-post/

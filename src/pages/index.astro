@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { newestFirst } from '../lib/order.js';
-import { SITE_NAME, SITE_DESCRIPTION, authorJsonLd } from '../lib/seo.js';
+import { SITE_NAME, SITE_DESCRIPTION } from '../site.config.js';
+import { authorJsonLd } from '../lib/seo.js';
 import { Marked, Renderer } from 'marked';
 
 // Excerpts use Marked rather than Astro's rehype table wrapper.
