@@ -1,8 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import { authorJsonLd } from '../lib/seo.js';
+import { AUTHOR_LINKEDIN } from '../site.config.js';
+
+// Marks this page as the profile of the person who writes the site.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/about/', Astro.site).toString(),
+  mainEntity: authorJsonLd(Astro.site),
+};
 ---
 
-<Base title="About" description="About this blog and its author.">
+<Base title="About" description="About this blog and its author." jsonLd={jsonLd}>
   <article>
     <header class="post-header">
       <h1>About</h1>
@@ -14,7 +24,7 @@ import Base from '../layouts/Base.astro';
       </p>
       <p>
         You can subscribe via <a href="/rss.xml">RSS</a> or find me on
-        <a href="https://www.linkedin.com/in/aaronnichol">LinkedIn</a>.
+        <a href={AUTHOR_LINKEDIN}>LinkedIn</a>.
       </p>
     </div>
   </article>
